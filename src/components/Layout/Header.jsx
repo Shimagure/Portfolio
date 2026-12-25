@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { motion } from "framer-motion";
 
 const NAV_ITEMS = ["about", "skills", "projects", "experience", "education", "contact"];
 
@@ -43,7 +44,14 @@ export default function Header() {
           </a>
         ))}
       </nav>
-      <a href="#contact" className="btn">Hire Me</a>
+      <motion.a
+        href="#contact"
+        className="btn"
+        whileHover={{ scale: 1.05 }}
+        whileTap={{ scale: 0.95 }}
+      >
+        Hire Me
+      </motion.a>
     </header>
   );
 }

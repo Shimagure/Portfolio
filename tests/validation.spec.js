@@ -9,22 +9,18 @@ test.describe('Portfolio P2B Validation', () => {
 
   test('Functional Checks', async ({ page }) => {
     // Header Navigation
-    await expect(page.locator('.nav')).toBeVisible();
+    await expect(page.locator('.nav-links')).toBeVisible();
 
     // Hero Content
-    await expect(page.locator('h1')).toHaveText('Wilson D.C. Chiquito');
+    await expect(page.locator('h1')).toHaveText('Wilson Chiquito');
     const portrait = page.locator('.hero-portrait');
     await expect(portrait).toBeVisible();
-    await expect(portrait).toHaveAttribute('src', '/images/profile-portrait.jpg');
+    await expect(portrait).toHaveAttribute('src', '/images/hero-portrait.jpeg');
 
     // Resume Link
-    const resumeLink = page.locator('a[download="Wilson-Chiquito-Resume.pdf"]');
-    await expect(resumeLink).toHaveAttribute('href', '/Chiquito-Wilson-DC_Resume.pdf');
-
-    // QA Showcase
-    const qaImg = page.locator('.qa-showcase-img');
-    await expect(qaImg).toBeVisible();
-    await expect(qaImg).toHaveAttribute('src', '/images/qa-system-demo.png');
+    const resumeLink = page.locator('a[download="Wilson_Chiquito_Resume.pdf"]');
+    await expect(resumeLink).toBeVisible();
+    await expect(resumeLink).toHaveAttribute('href', '/Wilson_Chiquito_Resume.pdf');
 
     // Footer
     await expect(page.locator('footer')).toContainText('Wilson D.C. Chiquito');

@@ -1,27 +1,30 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 export default function Experience() {
+  const shouldReduceMotion = useReducedMotion();
+  const variants = shouldReduceMotion ? { hidden: { opacity: 0 }, visible: { opacity: 1 } } : { hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } };
+
   const experiences = [
     {
       title: "QA Specialist",
       company: "RBS Solutions – Smart Campus",
-      period: "2026–Present",
+      period: "2026 – Present",
       description: [
-        "Established a dedicated Playwright-based QA environment.",
-        "Performed functional, UI, regression, and integration testing to ensure robust application behavior.",
-        "Documented defects with detailed investigations and screenshot-based reporting.",
-        "Provided technical support and conducted user training demonstrations."
+        "Established a dedicated Playwright QA workstation for web application testing.",
+        "Prepared and executed manual, functional, and regression test cases.",
+        "Investigated failures and documented defects with precise screenshot-based reports.",
+        "Conducted UI and integration testing to ensure consistent functionality."
       ]
     },
     {
       title: "End User Computing Technician",
       company: "Solaire Resort & Casino",
-      period: "2023–2026",
+      period: "July 2023 – May 2026",
       description: [
-        "Provided Tier 2 enterprise support for workstations, M365, and Active Directory.",
-        "Managed account operations, permissions, and group memberships in Active Directory.",
-        "Investigated recurring application issues, supporting developers with issue reproduction and verification.",
-        "Coordinated with Product Managers to improve issue visibility and documentation."
+        "Delivered Tier 2 enterprise support for workstations and mobile devices.",
+        "Managed M365 email troubleshooting and Active Directory account operations.",
+        "Coordinated with Product Managers to reproduce and document deployment issues.",
+        "Resolved complex application incidents escalated from the Service Desk."
       ]
     }
   ];
@@ -30,8 +33,9 @@ export default function Experience() {
     <motion.section
       id="experience"
       className="section-surface"
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial="hidden"
+      whileInView="visible"
+      variants={variants}
       viewport={{ once: true }}
     >
       <h2>Experience</h2>
