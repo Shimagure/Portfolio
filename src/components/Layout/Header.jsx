@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
+import LogoSymbol from "../UI/LogoSymbol";
 
 const NAV_ITEMS = ["about", "skills", "projects", "experience", "education", "contact"];
 
@@ -30,7 +31,9 @@ export default function Header() {
   return (
     <header className="header">
       <div className="logo">
-        <img src="/images/site-logo.png" alt="Logo" style={{ height: '40px' }} />
+        <a href="/" style={{ display: 'flex', alignItems: 'center', textDecoration: 'none' }}>
+          <LogoSymbol />
+        </a>
       </div>
       <nav className="nav-links">
         {NAV_ITEMS.map((item) => (
